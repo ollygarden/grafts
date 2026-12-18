@@ -86,10 +86,8 @@ func New(logger *zap.Logger, listenAddr string, acceptedAuth []AuthEntry, consum
 	if tr.acceptAll {
 		logger.Warn("SNMP trap listener has no accepted_auth: every SNMPv1/v2c trap is accepted regardless of community, and SNMPv3 traps are dropped; configure accepted_auth to authenticate traps")
 	}
-	tr.params = &gosnmp.GoSNMP{
-		Version:                     gosnmp.Version3,
-		TrapSecurityParametersTable: usmTable,
-	}
+	tr.params = &gosnmp.GoSNMP{Version: gosnmp.Version3}
+	tr.params.SetTrapSecurityParametersTable(usmTable)
 	return tr, nil
 }
 
